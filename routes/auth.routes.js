@@ -11,13 +11,15 @@ const router = express.Router();
 router.post(
   "/register",
   body("username").isString().trim().isLength({ min: 3 }),
-  body("email").isEmail().normalizeEmail(),
+  body("email").isEmail().trim().toLowerCase(), // FIX: Keeps the dots in ag.gasal2006@gmail.com
   body("password").isString().isLength({ min: 6 }),
   async (req, res) => {
     const errors = validationResult(req);
     if (!errors.isEmpty()) return res.status(400).json({ errors: errors.array() });
 
-    const { username, email, password } = req.body;
+    let { username, email, password } = req.body;
+    email = email.trim().toLowerCase(); // Extra insurance it stays clean
+    
     const db = await dbPromise;
 
     const exists = await db.get(
@@ -42,22 +44,26 @@ router.post(
 // Login (REQ-AUTH-3/4/5)
 router.post(
   "/login",
-  body("email").isEmail().normalizeEmail(),
+  body("email").isEmail().trim().toLowerCase(), // FIX: Keeps the dots to match registration
   body("password").isString(),
   async (req, res) => {
     const errors = validationResult(req);
     if (!errors.isEmpty()) return res.status(400).json({ errors: errors.array() });
 
-    const { email, password } = req.body;
+    let { email, password } = req.body;
+    email = email.trim().toLowerCase();
+
     const db = await dbPromise;
 
     const user = await db.get("SELECT * FROM users WHERE email = ?", email);
-    if (!user) return res.status(401).json({ error: "Invalid credentials" });
+    if (!user) return res.status(401).json({ error: "Invalid credentials (User not found)" });
 
     const ok = await bcrypt.compare(password, user.password_hash);
-    if (!ok) return res.status(401).json({ error: "Invalid credentials" });
+    if (!ok) return res.status(401).json({ error: "Invalid credentials (Password mismatch)" });
 
-    const token = jwt.sign({ id: user.id, email: user.email }, process.env.JWT_SECRET, {
+    // Fallback secret if process.env.JWT_SECRET is missing during your local presentation
+    const secret = process.env.JWT_SECRET || "supersecretdefensekey123";
+    const token = jwt.sign({ id: user.id, email: user.email }, secret, {
       expiresIn: "2h"
     });
 
