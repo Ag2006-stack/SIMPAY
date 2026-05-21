@@ -6,7 +6,7 @@
     <title>SimPay | Register</title>
 
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght=300;400;500;600;700;800&display=swap" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
 
     <script id="tailwind-config">
@@ -46,7 +46,6 @@
 
     <main class="flex-grow flex items-center justify-center px-4 pt-24 pb-12">
       <div class="grid grid-cols-1 lg:grid-cols-2 max-w-5xl w-full bg-white rounded-xl shadow-xl overflow-hidden border border-slate-200">
-        <!-- Left Side -->
         <div class="hidden lg:flex flex-col justify-between p-12 bg-slate-900 text-white relative overflow-hidden">
           <div class="relative z-10">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/20 border border-blue-500/30 text-blue-300 text-xs font-semibold mb-6">
@@ -65,14 +64,12 @@
           </div>
         </div>
 
-        <!-- Right Side: Form -->
         <div class="p-8 lg:p-12 flex flex-col justify-center">
           <div class="mb-8">
             <h2 class="text-2xl font-bold text-slate-900 mb-1">Create your account</h2>
             <p class="text-slate-500">Enter your username, email, and password.</p>
           </div>
 
-          <!-- message area -->
           <div id="msg" class="hidden mb-5 text-sm font-medium rounded-lg p-3"></div>
 
           <form id="registerForm" class="space-y-5">
@@ -143,8 +140,7 @@
       </div>
     </footer>
 
-    <!-- scripts -->
-    <script src="/js/api.js"></script>
-    <script src="/js/auth-register.js"></script>
+    <script src="/api.js"></script>
+    <script src="/auth-register.js"></script>
   </body>
 </html>
